@@ -3,11 +3,20 @@ const BackButton = document.getElementById("getBackButton");
 const ForwardButton = document.getElementById("getForwardButton");
 const RemoveButton = document.getElementById("removeButton");
 const displayPageContainer = document.getElementsByClassName("dispaly-page__container")[0];
+const switchThemeBtn = document.getElementById("themeSwitcher");
 
 const containerDomenButtons = document.getElementById("domenButtons");
 
 const ClearHistoryButton = document.getElementById("clearHistoryButton");
 let linksFiltered = {};
+
+function setTheme()  {
+    const body = document.getElementsByTagName("body")[0];
+    if(!localStorage.getItem("theme")) localStorage.setItem("theme", "dark");
+    body.className = localStorage.getItem("theme");
+    console.log(body.className);
+}
+setTheme();
 
 const linksArea = document.getElementById("linksArea");
 if(!localStorage.getItem('prevIndex')) localStorage.setItem('prevIndex', "0");
@@ -33,6 +42,20 @@ Button.onclick = () => {
     localStorage.setItem('length', historyLength);
     localStorage.setItem("prevIndex", JSON.stringify(prevIndex + 1));
     localStorage.setItem(JSON.stringify(prevIndex + 1), JSON.stringify(linksUnparsed));
+}
+
+switchThemeBtn.onclick = (e) => {
+    e.preventDefault();
+    const currentTheme = e.target.getAttribute("theme");
+    if (currentTheme == "dark") {
+        e.target.setAttribute("theme", "light");
+        e.target.textContent = "☀️";
+    } else {
+         e.target.setAttribute("theme", "dark");
+         e.target.textContent = "🌙";
+    }
+    localStorage.setItem("theme", switchThemeBtn.getAttribute("theme"));
+    setTheme();
 }
 
 linksArea.onchange = () => {
