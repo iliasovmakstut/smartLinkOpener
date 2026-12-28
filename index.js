@@ -12,7 +12,7 @@ let linksFiltered = {};
 
 function setTheme()  {
     const body = document.getElementsByTagName("body")[0];
-    if(!localStorage.getItem("theme")) localStorage.setItem("theme", "dark");
+    if(!localStorage.getItem("theme")) localStorage.setItem("theme", "light");
     body.className = localStorage.getItem("theme");
     switchThemeBtn.setAttribute("theme", localStorage.getItem("theme"));
     localStorage.getItem("theme") == "dark" ? switchThemeBtn.textContent = "🌙" : switchThemeBtn.textContent = "☀️";
