@@ -14,6 +14,8 @@ function setTheme()  {
     const body = document.getElementsByTagName("body")[0];
     if(!localStorage.getItem("theme")) localStorage.setItem("theme", "dark");
     body.className = localStorage.getItem("theme");
+    switchThemeBtn.setAttribute("theme", localStorage.getItem("theme"));
+    localStorage.getItem("theme") == "dark" ? switchThemeBtn.textContent = "🌙" : switchThemeBtn.textContent = "☀️";
     console.log(body.className);
 }
 setTheme();
@@ -47,13 +49,9 @@ Button.onclick = () => {
 switchThemeBtn.onclick = (e) => {
     e.preventDefault();
     const currentTheme = e.target.getAttribute("theme");
-    if (currentTheme == "dark") {
-        e.target.setAttribute("theme", "light");
-        e.target.textContent = "☀️";
-    } else {
-         e.target.setAttribute("theme", "dark");
-         e.target.textContent = "🌙";
-    }
+    currentTheme == "dark" ?
+        e.target.setAttribute("theme", "light") :
+        e.target.setAttribute("theme", "dark");
     localStorage.setItem("theme", switchThemeBtn.getAttribute("theme"));
     setTheme();
 }
