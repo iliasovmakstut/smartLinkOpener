@@ -1,3 +1,4 @@
+const buttons = document.getElementsByTagName("button");
 const Button = document.getElementById("playButton");
 const BackButton = document.getElementById("getBackButton");
 const ForwardButton = document.getElementById("getForwardButton");
@@ -16,7 +17,6 @@ function setTheme()  {
     body.className = localStorage.getItem("theme");
     switchThemeBtn.setAttribute("theme", localStorage.getItem("theme"));
     localStorage.getItem("theme") == "dark" ? switchThemeBtn.textContent = "🌙" : switchThemeBtn.textContent = "☀️";
-    console.log(body.className);
 }
 setTheme();
 
@@ -65,7 +65,6 @@ BackButton.onclick = () => {
     let prevIndex = JSON.parse(localStorage.getItem('prevIndex'));
     let historyLength = JSON.parse(localStorage.getItem('length'));
     let currentIndex = prevIndex - 1;
-    console.log(prevIndex);
     if(!localStorage.getItem(JSON.stringify(currentIndex))) {
         linksArea.value = JSON.parse(localStorage.getItem(JSON.stringify(historyLength)));
         localStorage.setItem("prevIndex", JSON.stringify(historyLength));
@@ -80,7 +79,6 @@ ForwardButton.onclick = () => {
     if(!localStorage.getItem('prevIndex')) return;
     let prevIndex = JSON.parse(localStorage.getItem('prevIndex'));
     let currentIndex = prevIndex + 1;
-    console.log(prevIndex);
     if(!localStorage.getItem(JSON.stringify(currentIndex))) {
         linksArea.value = JSON.parse(localStorage.getItem(JSON.stringify(1)));
         localStorage.setItem("prevIndex", JSON.stringify(1));
@@ -122,6 +120,31 @@ linksArea.addEventListener('paste', (event)=>{
     }, 0);
 })
 
+
+for(let btn of buttons){
+    btn.onmouseover =  (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    for(let btn2 of buttons){
+        if(btn2 != e.target){
+            btn2.style.filter = "blur(0.5px)";
+        } 
+    }
+}
+
+    btn.onmouseleave = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        for(let btn2 of buttons){
+            btn2.style.filter = "blur(0.1px)";
+        }
+    }
+}
+
+
+
+
+
 function filterArrayButtons() {
  linksFiltered = {};
  const linksUnparsed = linksArea.value;
@@ -135,14 +158,12 @@ function filterArrayButtons() {
     if(domenName == "www" || domenName == "wwv") domenName = el.split("/")[2].split('.')[1];
     if(linksFiltered[domenName]) {
          linksFiltered[domenName].links.push(el);
-    console.log(linksFiltered);
     return;
     }
     linksFiltered[domenName] = {
         name: domenName,
         links: [el]
     };
-    console.log(linksFiltered);
  })
 containerDomenButtons.innerHTML = '';
  Object.keys(linksFiltered).forEach((key) => {
@@ -160,7 +181,6 @@ containerDomenButtons.innerHTML = '';
     containerDomenButtons.append(container);
  });
 
- console.log(containerDomenButtons.childNodes);
  containerDomenButtons.childNodes.forEach((el) => {
     const button = el.getElementsByTagName("button")[0];
     button.onclick = () => {
@@ -186,6 +206,5 @@ containerDomenButtons.innerHTML = '';
         displayPageContainer.innerHTML = '';
     }
  });
-
- 
 }
+
