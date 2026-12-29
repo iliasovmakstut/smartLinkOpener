@@ -8,7 +8,29 @@ body{
     display: flex;
     flex-direction: column;
     height: 100%;
+    background-color: #eae9e9;
+    overflow-x: hidden;
+    align-items: center;
 }
+
+body::after{
+    position: absolute;
+    content: "";
+    width: 80%;
+    height: 80%;
+    background-color: #252424;
+    opacity: 0.3;
+    top: 0%;
+    left: 60%;
+    z-index: -1;
+    transform: rotate(40deg);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body:hover::after {
+    transform: rotate(44deg) scale(107%);
+}
+
 html {
     width: 100%;
     /* height: 100%; */
@@ -33,12 +55,22 @@ button:hover {
 }
 
 textarea {
-    background-color: #f6f6f6;
+    background-color: rgba(235, 233, 233, 0.9);
     border-radius: 3px;
-    border: solid 2.5px;
+    border: solid 7px;
+    outline: solid 3px rgba(63, 51, 51, 0.6);
+    border-color: rgba(85, 72, 72, 0.9);
     text-shadow: 1.5px 1.5px rgba(0, 0, 0, 0.2);
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    z-index: 0;
+    transition: all 0.3s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
 
+textarea:focus {
+    height: 300px;
+    width: 95%;
+    z-index: 1;
 }
 
 .button-container {
@@ -141,6 +173,7 @@ textarea {
     font-size: 20px; 
     background-color: aliceblue;
     opacity: 0.15;
+    z-index: 5;
 }
 
 #themeSwitcher:hover {
